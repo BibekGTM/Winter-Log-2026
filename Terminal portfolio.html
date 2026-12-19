@@ -1,0 +1,528 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bibek Gautam portfolio</title>
+<meta name="claude:search" content="A minimal personal portfolio website with a terminal and computer science theme. A canvas field of glowing 0s and 1s reacts to the cursor, the name scrambles into place, and a live simulation shows instructions moving through a five-stage CPU pipeline. Sections for about, projects, interests and contact. Also called a developer portfolio or hacker-style personal site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one quiet column over a full-screen field of live bits. Boldness lives in the background and the pipeline; everything else stays plain. */
+:root {
+  --bg: #0a0e13;
+  --bg-2: #111820;
+  --line: #1f2b37;
+  --fg: #d3dbe5;
+  --dim: #7d8b9b;
+  --accent: #5ee0c8;
+  --amber: #f5b84b;
+  --h1: #5ee0c8;
+  --h2: #f5b84b;
+  --h3: #7aa7ff;
+  --h4: #d98cff;
+  --h5: #ff8f7a;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f2f5f8; --bg-2: #e7edf2; --line: #cbd6df; --fg: #15212c; --dim: #566878;
+    --accent: #0b7d6e; --amber: #a2610a;
+    --h1: #0b7d6e; --h2: #a2610a; --h3: #2d5fd0; --h4: #8a3fc4; --h5: #c2432c;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f2f5f8; --bg-2: #e7edf2; --line: #cbd6df; --fg: #15212c; --dim: #566878;
+  --accent: #0b7d6e; --amber: #a2610a;
+  --h1: #0b7d6e; --h2: #a2610a; --h3: #2d5fd0; --h4: #8a3fc4; --h5: #c2432c;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0a0e13; --bg-2: #111820; --line: #1f2b37; --fg: #d3dbe5; --dim: #7d8b9b;
+  --accent: #5ee0c8; --amber: #f5b84b;
+  --h1: #5ee0c8; --h2: #f5b84b; --h3: #7aa7ff; --h4: #d98cff; --h5: #ff8f7a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 80% 70% at 30% 25%, transparent 0%, var(--bg) 100%); opacity: .75; }
+#bits { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--accent); color: var(--bg); }
+
+/* header */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap;
+  padding: 14px 0; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line); font: 500 13px/1 var(--mono); }
+.bar::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: var(--p, 0%); background: var(--accent); }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--fg); }
+.brand i { width: 8px; height: 15px; background: var(--accent); animation: blink 1.1s steps(1) infinite; }
+.bar nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; color: var(--dim); }
+.bar nav a { text-decoration: none; padding: 4px 0; transition: color .2s; }
+.bar nav a:hover { color: var(--accent); }
+.clock { font-variant-numeric: tabular-nums; color: var(--dim); }
+
+/* hero */
+.hero { padding-block: clamp(48px, 11vh, 120px) 40px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 22px; }
+.name { font: 700 clamp(2.9rem, 10vw, 6.4rem)/0.98 var(--display); letter-spacing: -0.035em; margin: 0; text-wrap: balance; cursor: default; min-height: 1em; }
+.name .scr { font-family: var(--display); }
+.tag { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--dim); max-width: 34ch; margin: 22px 0 36px; text-wrap: balance; }
+.tag b { color: var(--fg); font-weight: 500; }
+.term { max-width: 640px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--bg-2) 82%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); overflow: hidden; }
+.term-bar { display: flex; align-items: center; gap: 6px; padding: 9px 14px; border-bottom: 1px solid var(--line); font: 400 11px/1 var(--mono); color: var(--dim); }
+.term-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.term-bar span { margin-left: 8px; }
+.term-body { padding: 16px 16px 18px; font: 400 13.5px/1.7 var(--mono); min-height: 168px; overflow-wrap: anywhere; }
+.ps { color: var(--accent); user-select: none; }
+.line { display: flex; gap: 10px; }
+.out { color: var(--dim); white-space: pre-wrap; padding-left: 20px; animation: rise .35s ease both; }
+.caret { display: inline-block; width: 8px; height: 1.05em; background: var(--fg); vertical-align: text-bottom; margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
+
+/* sections */
+.sec { padding-block: 56px 8px; }
+.sec h2 { font: 500 15px/1.3 var(--mono); margin: 0 0 24px; color: var(--fg); letter-spacing: 0; }
+.sec p { max-width: 62ch; margin: 0 0 14px; }
+.sec p.lead { font-size: 1.12rem; }
+.dim { color: var(--dim); }
+
+/* project cards */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { position: relative; min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--bg-2) 78%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); overflow: hidden; transition: border-color .25s; }
+.card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%); }
+.card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.card:hover::before { opacity: 1; }
+.card > * { position: relative; }
+.card.wide { grid-column: 1 / -1; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.card h3 { margin: 0; font: 700 1.05rem/1.2 var(--mono); color: var(--accent); }
+.card p { margin: 0 0 14px; color: var(--fg); max-width: 64ch; }
+.pill { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1 var(--mono); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill.wip { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 45%, var(--line)); }
+.pill.wip::before { animation: blink 1.4s steps(1) infinite; }
+.pill.done { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { font: 400 11.5px/1 var(--mono); color: var(--dim); padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; }
+
+/* pipeline */
+.pipe-wrap { margin: 20px 0 6px; padding-top: 18px; border-top: 1px dashed var(--line); }
+.pipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.stage .lab { font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--dim); margin-bottom: 8px; display: block; }
+.slot { min-height: 46px; border: 1px dashed var(--line); border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 4px; min-width: 0; }
+.chip { display: block; width: 100%; text-align: center; font: 700 12px/1 var(--mono); padding: 11px 4px; border-radius: 4px; color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); border-left: 3px solid var(--c); animation: pop .35s cubic-bezier(.2, .8, .2, 1) both; }
+.chip.c1 { --c: var(--h1); } .chip.c2 { --c: var(--h2); } .chip.c3 { --c: var(--h3); } .chip.c4 { --c: var(--h4); } .chip.c5 { --c: var(--h5); }
+.chip.bubble { --c: var(--dim); font-weight: 400; font-style: italic; background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--dim) 18%, transparent) 5px 7px); }
+.pipe-info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 14px; font: 400 12px/1.5 var(--mono); color: var(--dim); }
+.pipe-info b { color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pipe-info .haz { color: var(--amber); }
+.code { margin: 14px 0 0; padding: 12px 14px; font: 400 12px/1.7 var(--mono); color: var(--dim); background: color-mix(in srgb, var(--bg) 60%, transparent); border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; }
+.code em { font-style: normal; color: var(--fg); }
+
+/* interests + contact */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.chips li { font: 400 13px/1 var(--mono); padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: color-mix(in srgb, var(--bg-2) 70%, transparent); transition: border-color .2s, color .2s, transform .2s; }
+.chips li:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px 18px; align-items: center; font: 400 14px/1.4 var(--mono); max-width: 560px; }
+.kv .k { color: var(--dim); }
+.kv .v { overflow-wrap: anywhere; user-select: all; }
+.copy { font: 500 12px/1 var(--mono); padding: 8px 11px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg); cursor: pointer; transition: border-color .2s, color .2s; }
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+footer { padding-block: 64px 40px; font: 400 12px/1.6 var(--mono); color: var(--dim); }
+
+/* motion */
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+.js .rv { opacity: .5; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 720px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .bar nav { gap: 14px; }
+  .pipe { gap: 5px; }
+  .chip { font-size: 10.5px; padding: 10px 2px; }
+  .kv { grid-template-columns: minmax(0, 1fr) auto; }
+  .kv .k { grid-column: 1 / -1; margin-bottom: -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .rv { opacity: 1; transform: none; }
+}
+</style>
+
+<canvas id="bits" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="bar" id="bar">
+    <a class="brand" href="#top" aria-label="Back to top"><span>~/portfolio</span><i aria-hidden="true"></i></a>
+    <nav aria-label="Sections">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+      <span class="clock" id="clock" aria-hidden="true">00:00:00</span>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">winter break 2026 · build log</p>
+      <h1 class="name" id="name" aria-label="Bibek Gautam"><span class="scr" aria-hidden="true">Bibek Gautam</span></h1>
+      <p class="tag"><b>Computer science student</b> building things from logic gates up.</p>
+
+      <div class="term" aria-label="Terminal intro">
+        <div class="term-bar"><i></i><i></i><i></i><span>zsh · 80×24</span></div>
+        <div class="term-body" id="term">
+          <div class="line"><span class="ps">$</span><span>whoami</span></div>
+          <div class="out">bibek gautam · cs student</div>
+          <div class="line"><span class="ps">$</span><span>cat now.txt</span></div>
+          <div class="out">small projects this winter break
+  portfolio   shipped
+  cpu16       single-cycle + pipelined, done
+  asm16       next up</div>
+          <div class="line"><span class="ps">$</span><span class="caret"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec rv" id="about">
+      <h2><span class="ps">$</span> cat about.md</h2>
+      <p class="lead">I like knowing how things work all the way down, from the transistor to the browser tab.</p>
+      <p class="dim">I study computer science and spend my free time building small, finished things. This break I am working through a list of mini projects, starting with this site, and writing each one up as I go.</p>
+    </section>
+
+    <section class="sec rv" id="projects">
+      <h2><span class="ps">$</span> ls -l projects/</h2>
+      <div class="grid">
+        <article class="card wide">
+          <div class="card-head">
+            <h3>cpu16/</h3>
+            <span class="pill done">single-cycle + pipelined</span>
+          </div>
+          <p>A 16-bit processor designed and built from gates in Logisim-evolution. Both the single-cycle version and the pipelined bonus version are finished and working.</p>
+          <ul class="tags"><li>Logisim-evolution</li><li>digital logic</li><li>computer architecture</li><li>16-bit ISA</li></ul>
+
+          <div class="pipe-wrap">
+            <div class="pipe" id="pipe" role="img" aria-label="Animation of instructions moving through a five-stage pipeline: fetch, decode, execute, memory, write back">
+              <div class="stage"><span class="lab">IF</span><div class="slot"></div></div>
+              <div class="stage"><span class="lab">ID</span><div class="slot"></div></div>
+              <div class="stage"><span class="lab">EX</span><div class="slot"></div></div>
+              <div class="stage"><span class="lab">MEM</span><div class="slot"></div></div>
+              <div class="stage"><span class="lab">WB</span><div class="slot"></div></div>
+            </div>
+            <div class="pipe-info">
+              <span>cycle <b id="cyc">00</b></span>
+              <span id="note">forwarding handles data dependencies</span>
+            </div>
+            <pre class="code" aria-label="Example program"><em>LW</em>  r1, 0(r2)
+<em>ADD</em> r3, r1, r4   ; needs r1 right after the load
+<em>SUB</em> r5, r3, r6
+<em>SW</em>  r5, 4(r2)
+<em>BEQ</em> r5, r0, done</pre>
+            <p class="dim" style="margin:12px 0 0;font-size:.82rem">Illustration of how a pipelined design moves instructions, including the one-cycle stall after a load.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>portfolio/</h3>
+            <span class="pill done">shipped</span>
+          </div>
+          <p>This site. Plain HTML, CSS and JavaScript with a canvas background that reacts to your cursor. No framework and no build step.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>canvas</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>asm16/</h3>
+            <span class="pill">planned</span>
+          </div>
+          <p>A small Python assembler that turns assembly text into memory images for the CPU, plus an emulator to check the circuit against.</p>
+          <ul class="tags"><li>Python</li><li>assembler</li><li>emulator</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec rv" id="interests">
+      <h2><span class="ps">$</span> ls ~/interests</h2>
+      <ul class="chips">
+        <li>computer architecture</li>
+        <li>numerical methods</li>
+        <li>generative graphics</li>
+        <li>calculus, visualized</li>
+        <li>developer tools</li>
+      </ul>
+    </section>
+
+    <section class="sec rv" id="contact">
+      <h2><span class="ps">$</span> contact --list</h2>
+      <div class="kv">
+        <span class="k">github</span><span class="v" id="v-gh">github.com/BibekGTM</span><button class="copy" data-copy="v-gh" type="button">copy</button>
+        <span class="k">email</span><span class="v" id="v-em">officialbibekgtm@gmail.com</span><button class="copy" data-copy="v-em" type="button">copy</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>exit 0 · built with plain HTML, CSS and one canvas</div>
+    <div>© 2026 Bibek Gautam</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- live bit field ---------- */
+  var cv = document.getElementById('bits');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, cols = 0, rows = 0, cell = 22, dpr = 1, grid = new Uint8Array(0);
+  var mx = -9999, my = -9999, lastMove = -99999, ripples = [];
+  var accent = '#5ee0c8', lastColorRead = 0, lastDraw = 0;
+
+  function readColors() {
+    var v = getComputedStyle(root).getPropertyValue('--accent').trim();
+    if (v) accent = v;
+  }
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cell = W < 600 ? 20 : 22;
+    cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
+    grid = new Uint8Array(cols * rows);
+    for (var i = 0; i < grid.length; i++) grid[i] = Math.random() < 0.5 ? 1 : 0;
+    if (reduce) draw(performance.now(), true);
+  }
+  function draw(t, force) {
+    if (!force && t - lastDraw < 28) return;
+    lastDraw = t;
+    if (t - lastColorRead > 1500) { readColors(); lastColorRead = t; }
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '500 ' + (cell - 8) + 'px "JetBrains Mono", ui-monospace, monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = accent;
+
+    var active = (t - lastMove) < 2500;
+    var px = mx, py = my;
+    if (!active) {
+      px = W * (0.5 + 0.36 * Math.sin(t * 0.00031));
+      py = H * (0.5 + 0.30 * Math.sin(t * 0.00043 + 1.3));
+    }
+    var scan = (t * 0.012) % (rows + 16) - 8;
+    var R = 170, R2 = R * R;
+
+    for (var i = ripples.length - 1; i >= 0; i--) if (t - ripples[i].t > 1800) ripples.splice(i, 1);
+
+    for (var r = 0; r < rows; r++) {
+      var cy = r * cell + cell / 2;
+      var ds = Math.abs(r - scan);
+      for (var c = 0; c < cols; c++) {
+        var idx = r * cols + c;
+        var cx = c * cell + cell / 2;
+        var dx = cx - px, dy = cy - py;
+        var d2 = dx * dx + dy * dy;
+        var a = 0.045 + (Math.sin(c * 0.13 + r * 0.09 + t * 0.0013) * 0.5 + 0.5) * 0.07;
+        if (ds < 2.2) a += (1 - ds / 2.2) * 0.2;
+        if (d2 < R2) {
+          var k = 1 - Math.sqrt(d2) / R;
+          a += k * k * 0.75;
+          if (Math.random() < k * 0.1) grid[idx] ^= 1;
+        }
+        for (var j = 0; j < ripples.length; j++) {
+          var rp = ripples[j], age = t - rp.t;
+          var rd = Math.sqrt((cx - rp.x) * (cx - rp.x) + (cy - rp.y) * (cy - rp.y));
+          var diff = Math.abs(rd - age * 0.55);
+          if (diff < 46) a += (1 - diff / 46) * 0.6 * (1 - age / 1800);
+        }
+        if (Math.random() < 0.0007) grid[idx] ^= 1;
+        ctx.globalAlpha = a > 1 ? 1 : a;
+        ctx.fillText(grid[idx] ? '1' : '0', cx, cy);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(t) { draw(t); requestAnimationFrame(loop); }
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; lastMove = performance.now(); }, { passive: true });
+  window.addEventListener('pointerdown', function (e) { ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() }); lastMove = performance.now(); mx = e.clientX; my = e.clientY; }, { passive: true });
+  document.addEventListener('pointerleave', function () { lastMove = -99999; });
+  readColors();
+  resize();
+  if (!reduce) requestAnimationFrame(loop);
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { readColors(); if (reduce) draw(performance.now(), true); });
+  new MutationObserver(function () { readColors(); if (reduce) draw(performance.now(), true); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* ---------- name scramble ---------- */
+  var scr = document.querySelector('#name .scr');
+  var finalName = scr.textContent;
+  var pool = '01{}[]<>/#$%&*+=';
+  var scrId = null;
+  function scramble() {
+    if (reduce) return;
+    clearInterval(scrId);
+    var n = 0, steps = finalName.length * 3 + 14;
+    function tick() {
+      n++;
+      var out = '';
+      for (var i = 0; i < finalName.length; i++) {
+        var ch = finalName[i];
+        out += (ch === ' ' || n > i * 3 + 10) ? ch : pool[(Math.random() * pool.length) | 0];
+      }
+      scr.textContent = out;
+      if (n > steps) { scr.textContent = finalName; clearInterval(scrId); }
+    }
+    tick();
+    scrId = setInterval(tick, 38);
+  }
+  scramble();
+  document.getElementById('name').addEventListener('pointerenter', scramble);
+
+  /* ---------- terminal typing ---------- */
+  var term = document.getElementById('term');
+  /* the typing animation replays whatever text is written in the HTML above, so edit it there */
+  var script = [];
+  term.querySelectorAll('.line').forEach(function (l) {
+    var c = l.children[1], o = l.nextElementSibling;
+    if (c && c.textContent.trim()) script.push({ cmd: c.textContent, out: o && o.classList.contains('out') ? o.textContent : '' });
+  });
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function typeIntro() {
+    term.textContent = '';
+    for (var s = 0; s < script.length; s++) {
+      var line = document.createElement('div'); line.className = 'line';
+      var ps = document.createElement('span'); ps.className = 'ps'; ps.textContent = '$';
+      var cmd = document.createElement('span');
+      var caret = document.createElement('span'); caret.className = 'caret';
+      line.appendChild(ps); line.appendChild(cmd); line.appendChild(caret);
+      term.appendChild(line);
+      await sleep(s === 0 ? 700 : 350);
+      for (var i = 0; i < script[s].cmd.length; i++) { cmd.textContent += script[s].cmd[i]; await sleep(38 + Math.random() * 40); }
+      await sleep(200);
+      caret.remove();
+      var out = document.createElement('div'); out.className = 'out'; out.textContent = script[s].out;
+      term.appendChild(out);
+    }
+    var last = document.createElement('div'); last.className = 'line';
+    var ps2 = document.createElement('span'); ps2.className = 'ps'; ps2.textContent = '$';
+    var c2 = document.createElement('span'); c2.className = 'caret';
+    last.appendChild(ps2); last.appendChild(c2); term.appendChild(last);
+  }
+  if (!reduce) typeIntro();
+
+  /* ---------- CPU pipeline simulation ---------- */
+  var prog = [
+    { op: 'LW', rd: 1, rs: [2], load: true, c: 1 },
+    { op: 'ADD', rd: 3, rs: [1, 4], c: 2 },
+    { op: 'SUB', rd: 5, rs: [3, 6], c: 3 },
+    { op: 'SW', rd: 0, rs: [5, 2], c: 4 },
+    { op: 'BEQ', rd: 0, rs: [5, 0], c: 5 }
+  ];
+  var st = [null, null, null, null, null], pc = 0, cycle = 0;
+  var slots = document.querySelectorAll('#pipe .slot');
+  var cyc = document.getElementById('cyc'), note = document.getElementById('note');
+  function render(stalled) {
+    for (var i = 0; i < 5; i++) {
+      var it = st[i];
+      if (slots[i].__item === it) continue;
+      slots[i].__item = it;
+      slots[i].textContent = '';
+      if (!it) continue;
+      var chip = document.createElement('span');
+      if (it.bubble) { chip.className = 'chip bubble'; chip.textContent = 'stall'; }
+      else { chip.className = 'chip c' + it.c; chip.textContent = it.op; }
+      slots[i].appendChild(chip);
+    }
+    cyc.textContent = String(cycle).padStart(2, '0');
+    if (stalled) { note.textContent = 'load-use hazard: bubble inserted in EX'; note.className = 'haz'; }
+    else { note.textContent = 'forwarding handles data dependencies'; note.className = ''; }
+  }
+  function step() {
+    cycle++;
+    var id = st[1], ex = st[2];
+    var stalled = !!(id && ex && !ex.bubble && ex.load && id.rs.indexOf(ex.rd) !== -1);
+    st[4] = st[3]; st[3] = st[2];
+    if (stalled) { st[2] = { bubble: true }; }
+    else { st[2] = st[1]; st[1] = st[0]; st[0] = prog[pc % prog.length]; pc++; }
+    render(stalled);
+  }
+  for (var k = 0; k < 4; k++) step();
+  if (!reduce) {
+    var timer = null;
+    var pipe = document.getElementById('pipe');
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { if (!timer) timer = setInterval(step, 2000); }
+      else { clearInterval(timer); timer = null; }
+    }).observe(pipe);
+  }
+
+  /* ---------- card spotlight ---------- */
+  document.querySelectorAll('.card').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    rv.forEach(function (el) { io.observe(el); });
+  } else {
+    rv.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- header: clock + scroll progress ---------- */
+  var clock = document.getElementById('clock'), bar = document.getElementById('bar');
+  function tickClock() { clock.textContent = new Date().toLocaleTimeString([], { hour12: false }); }
+  tickClock(); setInterval(tickClock, 1000);
+  function prog2() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.setProperty('--p', (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%');
+  }
+  window.addEventListener('scroll', prog2, { passive: true }); prog2();
+
+  /* ---------- copy buttons ---------- */
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('data-copy'));
+      var done = function () { var old = b.textContent; b.textContent = 'copied'; setTimeout(function () { b.textContent = old; }, 1200); };
+      var fallback = function () {
+        var rg = document.createRange(); rg.selectNodeContents(el);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(rg);
+      };
+      try { navigator.clipboard.writeText(el.textContent.trim()).then(done, fallback); } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+
+</body></html>

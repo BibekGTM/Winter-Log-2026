@@ -1,0 +1,34 @@
+/* 01 intro */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.hl { display: block; overflow: hidden; padding-bottom: .09em; }
+.hl > span { display: block; }
+.js .hl > span { transform: translateY(105%); transition: transform 1s cubic-bezier(.2, .8, .15, 1); transition-delay: calc(var(--i, 0) * 120ms + 120ms); }
+.js .page.in .hl > span { transform: none; }
+.hero-copy .display { margin-bottom: clamp(28px, 5vh, 52px); font-size: clamp(2.8rem, 7.2vw, 6.2rem); line-height: 1.04; letter-spacing: -.045em; }
+.meta { margin: 0 0 8px; font: 300 14px/1.5 var(--sans); color: var(--dim); }
+.meta b { font-weight: 400; color: var(--fg); }
+.box { display: flex; align-items: center; gap: 14px; max-width: 560px; margin: 24px 0 30px; padding: 20px 22px; border: 1px solid var(--line); font: 400 14px/1.4 var(--sans); }
+.box svg { flex: none; stroke: var(--accent); }
+.scene { position: relative; }
+.scene svg { display: block; width: 100%; height: auto; overflow: visible; transition: transform .5s ease-out; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 10%, transparent)); }
+.scene-foot { display: flex; align-items: center; justify-content: flex-end; gap: 18px; margin-top: 6px; font: 400 11px/1 var(--mono); letter-spacing: .08em; color: var(--dim); }
+.pause { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0; text-transform: uppercase; }
+.pause:hover { color: var(--fg); }
+.cap { margin: 14px 0 0; font: 300 clamp(1.4rem, 2.6vw, 2.1rem)/1.15 var(--sans); letter-spacing: -.03em; }
+.vert { position: absolute; right: 0; top: 14%; writing-mode: vertical-rl; font: 400 10px/1 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--dim); }
+
+/* iso svg */
+.sl { stroke: var(--art); stroke-width: 1; fill: none; }
+.sl.faint { stroke-opacity: .5; }
+.f { fill: var(--bg); stroke: var(--art); stroke-width: 1; stroke-linejoin: round; }
+.f2 { fill: color-mix(in srgb, var(--fg) 2.5%, var(--bg)); }
+.tp { fill: color-mix(in srgb, var(--fg) 5%, var(--bg)); stroke: var(--art); stroke-width: 1; stroke-linejoin: round; transition: fill .35s, stroke .35s; }
+.plate .tp { fill: color-mix(in srgb, var(--fg) 3%, var(--bg)); }
+.die { fill: none; stroke: var(--art); stroke-opacity: .55; stroke-width: 1; }
+.blk.on .tp { fill: color-mix(in srgb, var(--accent) 22%, var(--bg)); stroke: var(--accent); }
+.blk.on .f { stroke: var(--accent); }
+.blk.on .die { stroke: var(--accent); stroke-opacity: .9; }
+.trace { stroke: var(--art); stroke-width: 1; fill: none; stroke-opacity: .8; }
+.pulse { fill: var(--accent); }
+.slab { font: 500 11px var(--mono); fill: var(--dim); letter-spacing: .1em; text-anchor: middle; }
+.lead { stroke: var(--line); stroke-width: 1; }

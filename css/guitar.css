@@ -1,0 +1,23 @@
+/* 03 guitar vision */
+.facts.tight { margin: 0 0 22px; padding-top: 20px; gap: 12px 28px; }
+.board { display: block; width: 100%; height: auto; }
+.board .nut { fill: var(--art); }
+.board .fl { stroke: var(--art); stroke-width: 1; stroke-opacity: .8; }
+.board .inlay { fill: var(--art); fill-opacity: .25; }
+.board .fn { font: 400 10px var(--mono); fill: var(--dim); text-anchor: middle; }
+.board .xm { font: 500 13px var(--mono); fill: var(--dim); text-anchor: middle; }
+.board .dot { fill: var(--accent); transform-box: fill-box; transform-origin: center; animation: dotin .35s cubic-bezier(.2, .8, .2, 1) both; }
+.board .dot.ring { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+@keyframes dotin { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+.gread { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; margin-top: 18px; }
+.gname { font: 300 clamp(2.4rem, 5vw, 3.8rem)/1 var(--sans); letter-spacing: -.045em; }
+.gnotes { margin-top: 8px; font: 400 12px/1.4 var(--mono); letter-spacing: .12em; color: var(--dim); white-space: pre; }
+.pips { display: flex; gap: 6px; padding-bottom: 8px; }
+.pip { width: 22px; height: 3px; background: var(--line); transition: background .25s; }
+.pip.on { background: var(--accent); }
+.tuner { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--line); font: 400 12px/1 var(--mono); color: var(--dim); }
+.tt { position: relative; flex: 1 1 auto; min-width: 0; height: 20px; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 10%) 0 50% / 100% 8px no-repeat; }
+.tt::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--dim); }
+.tt i { position: absolute; top: 1px; bottom: 1px; left: var(--p, 50%); width: 2px; margin-left: -1px; background: var(--accent); transition: left .45s ease; }
+#cts { width: 5ch; text-align: right; color: var(--fg); font-variant-numeric: tabular-nums; }
+.limit { margin: 16px 0 0; font: 400 11px/1.6 var(--mono); color: var(--dim); }

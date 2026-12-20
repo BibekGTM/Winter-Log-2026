@@ -1,0 +1,12 @@
+/* 04 about */
+.lead-text { margin: 0 0 clamp(28px, 5vh, 52px); max-width: 30ch; font: 300 clamp(1.7rem, 3.8vw, 3.3rem)/1.12 var(--sans); letter-spacing: -.04em; text-wrap: balance; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 36px; margin: 0; max-width: 640px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; }
+.facts dt { font: 400 11px/1.8 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.facts dd { margin: 0; }
+
+/* 05 contact */
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: clamp(24px, 4vh, 40px) 0 28px; }
+.mail span { font: 300 clamp(1.3rem, 3.4vw, 2.8rem)/1.1 var(--sans); letter-spacing: -.04em; overflow-wrap: anywhere; user-select: all; }
+.copy { padding: 9px 12px; border: 1px solid var(--line); font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; transition: border-color .2s, color .2s; }
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+.foot { margin-top: clamp(40px, 9vh, 90px); font: 400 11px/1.6 var(--mono); letter-spacing: .08em; color: var(--dim); }

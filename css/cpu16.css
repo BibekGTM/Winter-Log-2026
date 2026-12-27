@@ -1,0 +1,16 @@
+/* 02 cpu16 */
+.split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.panel { min-width: 0; border: 1px solid var(--line); padding: clamp(16px, 2.4vw, 28px); background: color-mix(in srgb, var(--fg) 2.5%, var(--bg)); }
+.panel-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 20px; font: 400 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.panel-head .ok { color: var(--accent); }
+.pipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.stage .lab { display: block; margin-bottom: 8px; font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--dim); }
+.slot { min-height: 50px; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 4px; border: 1px dashed var(--line); }
+.chip { display: block; width: 100%; padding: 12px 4px; text-align: center; font: 500 12px/1 var(--mono); color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border-left: 2px solid var(--c); animation: pop .35s cubic-bezier(.2, .8, .2, 1) both; }
+.chip.c1 { --c: var(--accent); } .chip.c2 { --c: #f2b84b; } .chip.c3 { --c: #7aa7ff; } .chip.c4 { --c: #d98cff; } .chip.c5 { --c: #ff8f7a; }
+.chip.bubble { --c: var(--dim); font-weight: 400; font-style: italic; background: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--dim) 20%, transparent) 5px 7px); }
+.pipe-info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 16px; font: 400 12px/1.5 var(--mono); color: var(--dim); }
+.pipe-info b { color: var(--fg); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pipe-info .haz { color: #f2b84b; }
+.code { margin: 16px 0 0; padding: 14px 16px; overflow-x: auto; font: 400 12px/1.7 var(--mono); color: var(--dim); border: 1px solid var(--line); }
+.code em { font-style: normal; color: var(--fg); }

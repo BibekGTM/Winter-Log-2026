@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winter log</title>
+<meta name="description" content="Winter log by Bibek Gautam: a full-screen, page-by-page build log of winter break 2026 projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/cpu16.css">
+<link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/about-contact.css">
+<link rel="stylesheet" href="css/guitar.css">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+<header class="top">
+  <span id="cnt">01 / 07</span>
+  <a class="brand" href="#p1" data-go="0" aria-label="Back to the first page"><b>&gt;_</b><span>winter-log</span></a>
+  <span class="r" id="nm">Intro</span>
+</header>
+<nav class="bottom" aria-label="Pages"><div class="segs" id="segs"></div></nav>
+
+<main class="pages" id="pages">
+
+  <section class="page" id="p1" aria-label="Intro">
+    <div class="inner">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow rv" style="--i:0"><i></i>Computer science · build log</p>
+          <h1 class="display" aria-label="Winter log, Bibek Gautam">
+            <span class="hl" aria-hidden="true" style="--i:0"><span>Winter log</span></span>
+            <span class="hl" aria-hidden="true" style="--i:1"><span class="mute">Bibek Gautam</span></span>
+          </h1>
+          <p class="meta rv" style="--i:2">Season: <b>Winter break 2026</b></p>
+          <p class="meta rv" style="--i:3">Also built: guitar notes and chord detection</p>
+          <div class="box rv" style="--i:4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            <span>cpu16 is done. The single-cycle and pipelined versions both run.</span>
+          </div>
+          <button class="link rv" style="--i:5" type="button" data-go="1"><span>Explore the projects</span><span aria-hidden="true">↓</span></button>
+        </div>
+
+        <div class="scene rv" style="--i:2">
+          <svg id="iso" viewBox="0 0 640 380" role="img" aria-label="Isometric line drawing of a chip with five stages. Light pulses travel along a trace from stage to stage."></svg>
+          <p class="cap">One cycle at a time.</p>
+          <div class="scene-foot">
+            <button class="pause" id="pause" type="button" aria-pressed="false">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg>
+              <span id="pauseLab">Pause</span>
+            </button>
+            <span>5-stage pipeline</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="vert" aria-hidden="true">16-bit · 5-stage pipeline</span>
+  </section>
+
+  <section class="page" id="p2" aria-label="cpu16">
+    <div class="inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow rv" style="--i:0"><i></i>02 / cpu16</p>
+          <h2 class="display2 rv" style="--i:1">A 16-bit processor, <span class="mute">built from gates.</span></h2>
+          <p class="body rv" style="--i:2">Designed in Logisim-evolution for a computer architecture course. The single-cycle version works, and so does the pipelined bonus.</p>
+          <ul class="tags rv" style="--i:3"><li>Logisim-evolution</li><li>digital logic</li><li>computer architecture</li><li>16-bit ISA</li></ul>
+          <p class="rv" style="--i:4;margin:26px 0 0"><a class="link" href="https://github.com/BibekGTM/CPU-Design" target="_blank" rel="noopener"><span>View on GitHub</span><span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="panel rv" style="--i:2">
+          <div class="panel-head"><span>pipeline · illustration</span><span class="ok">● running</span></div>
+          <div class="pipe" id="pipe" role="img" aria-label="Animation of instructions moving through a five-stage pipeline: fetch, decode, execute, memory, write back">
+            <div class="stage"><span class="lab">IF</span><div class="slot"></div></div>
+            <div class="stage"><span class="lab">ID</span><div class="slot"></div></div>
+            <div class="stage"><span class="lab">EX</span><div class="slot"></div></div>
+            <div class="stage"><span class="lab">MEM</span><div class="slot"></div></div>
+            <div class="stage"><span class="lab">WB</span><div class="slot"></div></div>
+          </div>
+          <div class="pipe-info"><span>cycle <b id="cyc">00</b></span><span id="note">forwarding handles data dependencies</span></div>
+          <pre class="code" aria-label="Example program"><em>LW</em>  r1, 0(r2)
+<em>ADD</em> r3, r1, r4   ; needs r1 right after the load
+<em>SUB</em> r5, r3, r6
+<em>SW</em>  r5, 4(r2)
+<em>BEQ</em> r5, r0, done</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p3" aria-label="Guitar Vision">
+    <div class="inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow rv" style="--i:0"><i></i>03 / guitar vision</p>
+          <h2 class="display2 rv" style="--i:1">Play a chord, <span class="mute">see its name.</span></h2>
+          <p class="body rv" style="--i:2">A real-time guitar companion in Python. It listens through your microphone, names the note or chord you play, finds the guitar in your webcam and lights up a fingering on an on-screen fretboard.</p>
+          <dl class="facts tight rv" style="--i:3">
+            <dt>Notes</dt><dd>YIN pitch detection, with a cents readout</dd>
+            <dt>Chords</dt><dd>Harmonic summation matched to chord templates</dd>
+            <dt>Camera</dt><dd>YOLOv8 finds the guitar in the frame</dd>
+          </dl>
+          <ul class="tags rv" style="--i:4"><li>Python</li><li>NumPy</li><li>sounddevice</li><li>OpenCV</li><li>YOLOv8</li></ul>
+          <p class="rv" style="--i:5;margin:26px 0 0"><a class="link" href="https://github.com/BibekGTM/Guitar-Notes-Chords-Detection" target="_blank" rel="noopener"><span>View on GitHub</span><span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="panel rv" style="--i:2">
+          <div class="panel-head"><span>guitar vision · illustration</span><span class="ok" id="gstat">● confirmed</span></div>
+          <svg id="fb" class="board" viewBox="0 0 520 190" role="img" aria-label="Guitar fretboard showing the fingering for the chord being detected"></svg>
+          <div class="gread">
+            <div><div class="gname" id="gname">Am</div><div class="gnotes" id="gnotes">A  C  E</div></div>
+            <div class="pips" id="pips" aria-hidden="true"><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span></div>
+          </div>
+          <div class="tuner" aria-hidden="true"><span>♭</span><div class="tt"><i id="nd"></i></div><span>♯</span><span id="cts">+0¢</span></div>
+          <p class="limit">Standard tuning, one note or chord at a time. A new chord must win 4 frames in a row before it shows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p4" aria-label="Study Helper">
+    <div class="inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow rv" style="--i:0"><i></i>04 / study helper</p>
+          <h2 class="display2 rv" style="--i:1">Type a topic, <span class="mute">get a tutor.</span></h2>
+          <p class="body rv" style="--i:2">A web app I am building to learn how to connect an AI to a real project. Enter a topic and it either explains it simply or quizzes you on it.</p>
+          <dl class="facts tight rv" style="--i:3">
+            <dt>Explain</dt><dd>A simple explanation, one example and a check question</dd>
+            <dt>Quiz me</dt><dd>Five multiple-choice questions, answers at the end</dd>
+            <dt>Status</dt><dd>Working end to end. Now improving the look.</dd>
+          </dl>
+          <ul class="tags rv" style="--i:4"><li>Node.js</li><li>Express</li><li>Gemini API</li><li>HTML, CSS, JS</li></ul>
+          <p class="rv" style="--i:5;margin:26px 0 0"><a class="link" href="https://github.com/BibekGTM/API-test" target="_blank" rel="noopener"><span>View on GitHub</span><span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="panel rv" style="--i:2">
+          <div class="panel-head"><span>request flow · illustration</span><span class="ok" id="sstat">● explain</span></div>
+          <div class="flow" id="flow" role="img" aria-label="A topic travels from the browser to the Express server, then to Gemini, and the answer travels back.">
+            <div class="node on"><b>Browser</b><small>web page</small></div>
+            <span class="arr" aria-hidden="true">→</span>
+            <div class="node"><b>Server</b><small>server.mjs</small></div>
+            <span class="arr" aria-hidden="true">→</span>
+            <div class="node"><b>Gemini</b><small>AI model</small></div>
+          </div>
+          <p class="step" id="step">The browser sends your topic to the server.</p>
+          <pre class="code" id="payload" aria-label="Example request">POST /api/explain
+{ "topic": "photosynthesis", "mode": "explain" }</pre>
+          <p class="limit">The API key stays on the server in a .env file and never reaches the browser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="p5" aria-label="Projects">
+    <div class="inner">
+      <p class="eyebrow rv" style="--i:0"><i></i>05 / projects</p>
+      <h2 class="display2 rv" style="--i:1">Small things, <span class="mute">finished.</span></h2>
+      <ol class="rows rv" style="--i:2">
+        <li class="row"><span class="n">01</span><span class="t">cpu16</span><p class="d">A 16-bit processor from gates, single-cycle and pipelined.</p><span class="s done">done</span></li>
+        <li class="row"><span class="n">02</span><span class="t">guitar-vision</span><p class="d">Real-time guitar note and chord detection in Python, with a webcam fretboard overlay.</p><span class="s done">on github</span></li>
+        <li class="row"><span class="n">03</span><span class="t">study-helper</span><p class="d">An AI study web app with Node.js, Express and the Gemini API.</p><span class="s">in progress</span></li>
+        <li class="row"><span class="n">04</span><span class="t">winter-log</span><p class="d">This site. Plain HTML, CSS and JavaScript, no framework.</p><span class="s done">shipped</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="page" id="p6" aria-label="About">
+    <div class="inner">
+      <p class="eyebrow rv" style="--i:0"><i></i>06 / about</p>
+      <p class="lead-text rv" style="--i:1">I like knowing how things work all the way down, <span class="mute">from the transistor to the browser tab.</span></p>
+      <dl class="facts rv" style="--i:2">
+        <dt>Studying</dt><dd>Computer science</dd>
+        <dt>Interests</dt><dd>Computer architecture, numerical methods, generative graphics, calculus, developer tools</dd>
+        <dt>This break</dt><dd>Working through a list of mini projects and writing each one up.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="page" id="p7" aria-label="Contact">
+    <div class="inner">
+      <p class="eyebrow rv" style="--i:0"><i></i>07 / contact</p>
+      <h2 class="display rv" style="--i:1">Say <span class="mute">hello.</span></h2>
+      <div class="mail rv" style="--i:2"><span id="mailv">officialbibekgtm@gmail.com</span><button class="copy" id="mailcopy" type="button">copy</button></div>
+      <a class="link rv" style="--i:3" href="https://github.com/BibekGTM" target="_blank" rel="noopener"><span>github.com/BibekGTM</span><span aria-hidden="true">↗</span></a>
+      <p class="foot rv" style="--i:4">© 2026 Bibek Gautam · Winter log</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/chip.js"></script>
+<script src="js/pipeline.js"></script>
+<script src="js/guitar.js"></script>
+<script src="js/study.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

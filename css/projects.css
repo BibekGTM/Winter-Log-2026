@@ -1,0 +1,12 @@
+/* 03 projects */
+.rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 56px minmax(0, 1.1fr) minmax(0, 1.3fr) auto; gap: 10px 28px; align-items: baseline; padding-block: clamp(18px, 3.4vh, 32px); border-bottom: 1px solid var(--line); transition: opacity .3s; }
+.row .n { font: 400 12px/1 var(--mono); color: var(--dim); }
+.row .t { font: 300 clamp(1.8rem, 4.4vw, 3.6rem)/1 var(--sans); letter-spacing: -.045em; transition: color .3s, transform .3s; }
+.row .d { margin: 0; color: var(--dim); font-size: 15px; max-width: 48ch; }
+.row .s { font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.row .s.done { color: var(--accent); }
+@media (hover: hover) {
+  .rows:hover .row:not(:hover) { opacity: .38; }
+  .row:hover .t { color: var(--accent); transform: translateX(8px); }
+}
